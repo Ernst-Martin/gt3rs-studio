@@ -4,11 +4,12 @@ Inoffizielle Fan-Website zum Porsche 911 GT3 RS (Generation 992) mit interaktive
 
 ## Features
 
-- 3D-Studio (Three.js r169): Drehen, Zoomen, 7 Lackierungen, 4 Kameraperspektiven, DRS-Heckflügel, Fahrmodus
-- Detailliertes 3D-Modell des GT3 RS (`models/gt3rs.glb`, 4,2 MB) mit Lackwechsel, drehenden Rädern und DRS-Flügel
+- **Hero:** zentriertes 3D-Modell (Three.js r169) mit Hotspots, 7 Lackierungen, 4 Perspektiven, DRS-Heckflügel, Fahrmodus
+- **Aerodynamik:** zweite 3D-Szene mit animierter Luftströmung, Tempo-Regler (0–285 km/h) und Abtriebspfeilen
+- **Motor:** bedienbarer Drehzahlmesser („Gas geben“ halten), Schaltlichter, Begrenzer, Schaltdemo, optionaler Motorsound (WebAudio), Leistungs-/Drehmomentkurve
+- **Nordschleife:** Duell GT3 RS gegen GT3 mit Zeitraffer (Echtzeit bis 60×), Rückstand, Kilometer und Kurvennamen
 - Eigene 3D-Modelle laden: `.glb`, `.gltf` (eingebettet), `.fbx`, `.obj`, `.usdz` (nur ASCII/USDA)
-- Abschnitte: Motor, Aerodynamik, Nordschleifen-Rundenzeit, Generationen, technische Daten
-- Performance: Rendering pausiert außerhalb des Sichtbereichs, reduzierte Auflösung auf Mobilgeräten, `prefers-reduced-motion` wird respektiert
+- Performance: jede 3D-Szene rendert nur, wenn sie sichtbar ist; reduzierte Auflösung auf Mobilgeräten; `prefers-reduced-motion` wird respektiert
 
 ## Lokal starten
 

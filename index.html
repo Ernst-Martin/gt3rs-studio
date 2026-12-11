@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>911 GT3 RS – Studio</title>
+<meta name="claude:search" content="Inoffizielle Fan-Website über den Porsche 911 GT3 RS (Generation 992) mit interaktivem 3D-Studio: ein detailliertes 3D-Modell des GT3 RS lässt sich drehen, umlackieren, mit DRS-Flügel und Fahrmodus animieren, eigene 3D-Modelle (GLB, glTF, FBX, OBJ, USDZ) können geladen werden. Dunkles Motorsport-Design mit Abschnitten zu Motor, Aerodynamik, Nordschleifen-Rundenzeit, Generationen und technischen Daten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1113;--bg2:#16191c;--line:#2a2f34;--ink:#f3f3f0;--mute:#9aa3aa;--red:#e3262f;--silver:#c9ced2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:118%;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,5vw,52px)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(15,17,19,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{font-family:Archivo;font-stretch:125%;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:22px;background:var(--red);transform:skewX(-18deg);display:block}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+nav a.l{color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;padding:10px 12px;border-radius:6px;white-space:nowrap;transition:color .2s}
+nav a.l:hover,nav a.l.on{color:var(--ink)}
+@media(max-width:760px){nav ul{display:none}}
+</style>
+<nav id="nav"><div class="wrap">
+<a class="brand" href="#top"><i></i>GT3 RS</a>
+<ul>
+<li><a class="l" href="#studio">3D-Studio</a></li>
+<li><a class="l" href="#motor">Motor</a></li>
+<li><a class="l" href="#aero">Aerodynamik</a></li>
+<li><a class="l" href="#runde">Nordschleife</a></li>
+<li><a class="l" href="#historie">Historie</a></li>
+<li><a class="l" href="#daten">Daten</a></li>
+</ul>
+</div></nav>
+
+<style>
+#top{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;background:radial-gradient(120% 80% at 50% 62%,#2a3036 0%,#14171a 55%,#0b0c0e 100%);overflow:hidden}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero-txt{position:relative;z-index:2;padding-top:104px;pointer-events:none;width:100%}
+.hero-txt h1{font-size:clamp(38px,6vw,80px);font-stretch:125%;font-weight:900;max-width:11ch;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hero-txt p{color:var(--silver);font-size:clamp(15px,1.4vw,18px);max-width:40ch;margin-top:14px;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.kpis{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,transparent,rgba(0,0,0,.5))}
+.kpi{padding:22px clamp(12px,2vw,28px);border-right:1px solid rgba(255,255,255,.08)}
+.kpi:last-child{border:0}
+.kpi b{display:block;font-family:Archivo;font-stretch:120%;font-weight:800;font-size:clamp(26px,3.6vw,46px);line-height:1}
+.kpi span{color:var(--mute);font-size:13px}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.08)}}
+.loader{position:absolute;inset:0;display:grid;place-items:center;z-index:1;color:var(--mute);font-size:14px;transition:opacity .8s}
+.loader.done{opacity:0;pointer-events:none}
+.loader div{width:180px;text-align:center}
+.loader s{display:block;height:2px;background:var(--line);margin-top:10px;overflow:hidden;text-decoration:none}
+.loader s b{display:block;height:100%;width:0;background:var(--red);transition:width .2s}.loader s.ind b{width:40%;animation:ld 1.1s ease-in-out infinite}
+@keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.scrollhint{position:absolute;left:50%;bottom:118px;z-index:2;width:22px;height:36px;border:2px solid rgba(255,255,255,.35);border-radius:12px;transform:translateX(-50%)}
+.scrollhint::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:sh 1.8s infinite}
+@keyframes sh{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media(max-width:640px){.scrollhint{display:none}}
+</style>
+<header id="top">
+<canvas id="stage" aria-label="Interaktives 3D-Modell des 911 GT3 RS"></canvas>
+<div class="loader" id="loader"><div><span id="ldt">3D-Modell wird geladen</span><s><b id="ldb"></b></s></div></div>
+<div class="wrap hero-txt">
+<h1 class="rv">Gebaut für die Nordschleife.</h1>
+<p class="rv">Der 911 GT3 RS der Generation 992: 4,0-Liter-Saugmotor, 9.000 Touren und bis zu 860 kg Abtrieb – ein Rennwagen mit Straßenzulassung.</p>
+</div>
+<div class="scrollhint" aria-hidden="true"></div>
+<div class="kpis">
+<div class="kpi"><b data-n="525">0</b><span>PS / 386 kW</span></div>
+<div class="kpi"><b data-n="3.2" data-d="1">0</b><span>s von 0 auf 100 km/h</span></div>
+<div class="kpi"><b data-n="296">0</b><span>km/h Spitze</span></div>
+<div class="kpi"><b>6:49,3</b><span>min Nordschleife</span></div>
+</div>
+</header>
+
+<style>
+#studio{background:var(--bg2);border-bottom:1px solid var(--line);padding:56px 0}
+.st{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,64px);align-items:start}
+.st h2{font-size:clamp(28px,3.6vw,40px)}
+.st p{color:var(--mute);margin-top:14px;max-width:46ch}
+.ctl{display:grid;gap:22px}
+.grp h3{font:600 13px Inter;color:var(--mute);margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid transparent;cursor:pointer;position:relative;box-shadow:inset 0 -6px 12px rgba(0,0,0,.35),inset 0 4px 8px rgba(255,255,255,.25);transition:transform .2s}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-pressed=true]{border-color:#fff;outline:2px solid var(--bg2);outline-offset:-4px}
+.bt{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:#1d2125;color:var(--ink);cursor:pointer;font-weight:600;font-size:14px;transition:background .2s,border-color .2s}
+.bt:hover{border-color:#4a525a}
+.bt[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.cname{color:var(--silver);font-size:14px;margin-top:8px}
+.drop{border:1px dashed #3a4148;border-radius:10px;padding:14px 16px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.drop.hot{border-color:var(--red);color:var(--ink)}
+.drop label{cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.note{font-size:13px;color:#7c858c;margin-top:10px}.note a{color:var(--silver)}
+@media(max-width:860px){.st{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="studio"><div class="wrap st">
+<div class="rv">
+<h2>3D-Studio</h2>
+<p>Ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen. Lackierung, Perspektive, Heckflügel und Fahrmodus steuerst du hier – die Ansicht oben reagiert sofort.</p>
+<p class="note">3D-Modell: <a href="https://sketchfab.com/3d-models/porsche-gt3-rs-e738eae819c34d19a31dd066c45e0f3d">„Porsche GT3 RS“</a> von <a href="https://sketchfab.com/BlackSnow02">Black Snow</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Für das Web komprimiert (Meshopt, WebP). Eigene Modelle kannst du unten laden: GLB, glTF (eingebettet), FBX, OBJ oder USDZ (nur ASCII).</p>
+</div>
+<div class="ctl rv">
+<div class="grp"><h3>Lackierung</h3><div class="row" id="paints"></div><div class="cname" id="cname"></div></div>
+<div class="grp"><h3>Perspektive</h3><div class="row" id="views"></div></div>
+<div class="grp"><h3>Funktionen</h3><div class="row">
+<button class="bt" id="bDrs" aria-pressed="false">DRS öffnen</button>
+<button class="bt" id="bDrive" aria-pressed="false">Fahrmodus</button>
+<button class="bt" id="bSpin" aria-pressed="true">Auto-Rotation</button>
+</div></div>
+<div class="grp"><h3>Eigenes 3D-Modell</h3>
+<div class="drop" id="drop"><span>3D-Datei hierher ziehen oder</span><label>Datei wählen<input type="file" id="file" accept=".glb,.gltf,.fbx,.obj,.usdz"></label><button class="bt" id="bReset" hidden>GT3 RS zurück</button></div>
+<div class="note" id="dmsg"></div>
+</div>
+</div>
+</div></section>
+
+<style>
+section.s{padding:clamp(72px,10vw,128px) 0;border-bottom:1px solid var(--line)}
+.lead{color:var(--silver);font-size:clamp(17px,1.5vw,19px);max-width:58ch;margin-top:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:36px}
+.facts div{background:var(--bg);padding:20px}
+.facts b{display:block;font-family:Archivo;font-stretch:118%;font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.1}
+.facts span{color:var(--mute);font-size:14px}
+.gauge{width:100%;max-width:520px;margin:0 auto;display:block}
+.gauge .trk{stroke:#23282d}
+.gauge .arc{stroke:url(#gg);stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.4s cubic-bezier(.3,.1,.2,1)}
+.gauge.in .arc{stroke-dashoffset:0}
+.gauge .ndl{transform-origin:200px 200px;transform:rotate(-135deg);transition:transform 2.4s cubic-bezier(.3,.1,.2,1)}
+.gauge.in .ndl{transform:rotate(135deg)}
+.gauge text{font-family:Archivo;fill:var(--mute);font-size:15px;font-weight:600}
+</style>
+<section class="s" id="motor"><div class="wrap two">
+<div>
+<h2 class="rv">Ein Saugmotor, der 9.000 Touren will.</h2>
+<p class="lead rv">Sechs Zylinder, vier Liter Hubraum, keine Turbolader. Der Boxer entwickelt seine Spitzenleistung erst bei 8.500 U/min und dreht bis 9.000 – mit 131 PS pro Liter und siebenstufigem PDK mit kurzen Übersetzungen.</p>
+<div class="facts rv">
+<div><b>3.996 cm³</b><span>Hubraum, Boxer-Sechszylinder</span></div>
+<div><b>465 Nm</b><span>maximales Drehmoment</span></div>
+<div><b>102 × 81,5</b><span>Bohrung × Hub in mm</span></div>
+<div><b>7-Gang PDK</b><span>Hinterradantrieb</span></div>
+</div>
+</div>
+<svg class="gauge rv" id="gauge" viewBox="0 0 400 400" role="img" aria-label="Drehzahlmesser bis 9.000 Umdrehungen pro Minute">
+<defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#c9ced2"/><stop offset=".78" stop-color="#ffffff"/><stop offset=".86" stop-color="#e3262f"/></linearGradient></defs>
+<path class="trk" d="M73 327 A180 180 0 1 1 327 327" fill="none" stroke-width="16" stroke-linecap="round"/>
+<path class="arc" id="garc" d="M73 327 A180 180 0 1 1 327 327" fill="none" stroke-width="16" stroke-linecap="round"/>
+<g id="ticks"></g>
+<g class="ndl"><line x1="200" y1="200" x2="200" y2="62" stroke="#e3262f" stroke-width="4" stroke-linecap="round"/></g>
+<circle cx="200" cy="200" r="14" fill="#1d2125" stroke="#e3262f" stroke-width="3"/>
+<text x="200" y="268" text-anchor="middle" style="font-size:44px;fill:#f3f3f0;font-weight:800;font-stretch:120%">9.000</text>
+<text x="200" y="294" text-anchor="middle">U/min Drehzahlgrenze</text>
+</svg>
+</div></section>
+
+<style>
+#aero{background:linear-gradient(180deg,var(--bg) 0%,#121619 100%)}
+.flow{width:100%;display:block;margin-top:48px}
+.flow .air{fill:none;stroke:#9fd3ff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:60 340;animation:air 2.4s linear infinite;opacity:.75}
+@keyframes air{to{stroke-dashoffset:-400}}
+.flow .df{fill:var(--red);opacity:.9}
+.bars{display:grid;gap:18px;margin-top:40px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:14px;align-items:center;font-size:15px}
+.bar .t{height:14px;background:#22272c;border-radius:7px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;background:var(--silver);border-radius:7px;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.bar.hl .t i{background:var(--red)}
+.bar b{font-family:Archivo;font-stretch:115%;font-weight:800;font-size:17px;min-width:4.5em;text-align:right}
+.bar span{color:var(--silver)}
+.cap{color:#7c858c;font-size:13px;margin-top:14px}
+</style>
+<section class="s" id="aero"><div class="wrap">
+<div class="two" style="align-items:end">
+<div><h2 class="rv">Zwei Pferde auf dem Dach.</h2>
+<p class="lead rv">Bei 285 km/h presst die Aerodynamik den RS mit 860 kg auf den Asphalt – doppelt so viel wie beim Vorgänger und dreimal so viel wie beim aktuellen GT3. Der Schwanenhals-Heckflügel überragt erstmals das Dach, ein Drag Reduction System flacht ihn auf Knopfdruck ab.</p></div>
+<div class="bars rv" id="dfbars"></div>
+</div>
+<svg class="flow rv" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schematische Luftströmung über ein Rennsport-Coupé mit Abtriebspfeilen">
+<g id="airlines"></g>
+<path d="M140 236 L150 196 Q170 176 260 168 Q420 152 520 148 Q600 92 700 84 L820 84 Q900 92 1000 150 L1030 160 L1040 236 Z" fill="#1f2428" stroke="#3a4148"/>
+<path d="M535 146 Q610 98 700 92 L812 92 Q880 100 950 146 Z" fill="#0d1012"/>
+<rect x="960" y="96" width="120" height="9" rx="3" fill="#c9ced2"/>
+<path d="M1000 104 L985 150 M1050 104 L1035 150" stroke="#c9ced2" stroke-width="5"/>
+<rect x="120" y="234" width="80" height="5" fill="#c9ced2"/>
+<circle cx="290" cy="236" r="38" fill="#0b0c0e" stroke="#3a4148" stroke-width="6"/>
+<circle cx="900" cy="236" r="40" fill="#0b0c0e" stroke="#3a4148" stroke-width="6"/>
+<g class="df"><path d="M1012 24 l10 0 l0 40 l10 0 l-15 20 l-15 -20 l10 0 z"/><path d="M300 92 l10 0 l0 34 l10 0 l-15 18 l-15 -18 l10 0 z"/><path d="M650 20 l8 0 l0 26 l8 0 l-12 15 l-12 -15 l8 0 z"/></g>
+</svg>
+<p class="cap">Schematische Darstellung. Werte: Abtrieb im Performance-Setup laut Herstellerangaben, Vergleich bei 285 km/h.</p>
+</div></section>
+
+<style>
+#runde{background:#0b0c0e}
+.lap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:center}
+@media(max-width:860px){.lap{grid-template-columns:minmax(0,1fr)}}
+.clock{font-family:Archivo;font-stretch:125%;font-weight:900;font-size:clamp(56px,9vw,120px);line-height:1;font-variant-numeric:tabular-nums;margin-top:28px;color:var(--ink)}
+.clock small{font-size:.38em;color:var(--red);margin-left:8px}
+.track{width:100%;display:block}
+.track .road{fill:none;stroke:#23282d;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.track .done{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.cmp{display:grid;gap:12px;margin-top:30px}
+.bt.play{margin-top:26px}
+</style>
+<section class="s" id="runde"><div class="wrap lap">
+<div>
+<h2 class="rv">6:49,328 auf 20,8 Kilometern.</h2>
+<p class="lead rv">Am 5. Oktober 2022 umrundete Jörg Bergmeister die Nürburgring-Nordschleife im serienmäßigen GT3 RS – 10,6 Sekunden schneller als der GT3. Das entspricht einem Schnitt von rund 183 km/h über 73 Kurven.</p>
+<div class="clock" id="clock" aria-live="off">0:00,000<small>min</small></div>
+<button class="bt play" id="bLap">Runde erneut starten</button>
+</div>
+<div class="rv">
+<svg class="track" viewBox="0 0 600 420" role="img" aria-label="Abstrakte Rennstrecke mit animierter Runde">
+<path id="tp" class="road" d="M70 300 C40 220 90 160 150 170 C210 180 220 110 280 90 C340 70 360 140 420 120 C480 100 470 40 530 60 C580 80 560 150 520 180 C480 210 540 250 520 300 C500 350 430 330 390 360 C350 390 300 350 250 370 C200 390 160 380 120 360 C90 345 80 330 70 300 Z"/>
+<path id="tpd" class="done" d=""/>
+<circle id="car" r="9" fill="#fff" stroke="#e3262f" stroke-width="4"/>
+</svg>
+<p class="cap">Abstrakte Streckengrafik, nicht maßstabsgetreu. Animation im Zeitraffer.</p>
+</div>
+</div></section>
+
+<style>
+.gens{display:grid;gap:10px;margin-top:48px}
+.gen{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 5em;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.gen h3{font-size:20px;font-stretch:115%}
+.gen h3 small{display:block;font:500 13px Inter;color:var(--mute);margin-top:4px}
+.gen .t{height:28px;background:#181b1f;border-radius:4px;overflow:hidden}
+.gen .t i{display:flex;align-items:center;justify-content:flex-end;padding-right:10px;height:100%;width:0;background:linear-gradient(90deg,#2d3338,#8a9399);font-size:13px;color:#0f1113;font-weight:600;white-space:nowrap;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.gen.now .t i{background:linear-gradient(90deg,#6b1116,var(--red));color:#fff}
+.gen b{font-family:Archivo;font-stretch:118%;font-weight:800;font-size:20px;text-align:right}
+@media(max-width:560px){.gen{grid-template-columns:minmax(0,1fr) auto}.gen .t{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="s" id="historie"><div class="wrap">
+<h2 class="rv">Sieben RS-Generationen, ein Prinzip.</h2>
+<p class="lead rv">Seit 2003 ist der GT3 RS die kompromisslosere Ausbaustufe des GT3 – leichter, schärfer, näher am Rennsport. Die Leistung des Saugmotors stieg dabei von 381 auf 525 PS.</p>
+<div class="gens" id="gens"></div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-top:40px;font-size:15px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);width:45%}
+td{font-weight:600}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:#15181b}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+.tg table{margin-top:0}
+@media(max-width:760px){.tg{grid-template-columns:minmax(0,1fr)}th{width:55%}}
+.sec{font-family:Archivo;font-stretch:115%;font-weight:800;font-size:18px;margin:40px 0 8px;color:var(--red)}
+</style>
+<section class="s" id="daten"><div class="wrap">
+<h2 class="rv">Technische Daten</h2>
+<p class="lead rv">911 GT3 RS (992), EU-Modell. Werte laut Herstellerangaben, länderspezifisch abweichend möglich.</p>
+<div class="tg rv" id="specs"></div>
+</div></section>
+
+<style>
+footer{padding:56px 0 64px;color:#7c858c;font-size:14px}
+footer .wrap{display:grid;gap:18px}
+footer a{color:var(--silver)}
+footer ul{margin:0;padding-left:18px}
+</style>
+<footer><div class="wrap">
+<a class="brand" href="#top"><i></i>GT3 RS</a>
+<p>Inoffizielle Fan-Seite. Keine Verbindung zur Porsche AG. „Porsche“, „911“ und „GT3 RS“ sind Marken ihrer jeweiligen Inhaber. 3D-Modell „Porsche GT3 RS“ von Black Snow (Sketchfab), lizenziert unter CC BY 4.0, für das Web komprimiert.</p>
+<p>Quellen der technischen Daten:</p>
+<ul>
+<li><a href="https://configurator.porsche.cn/en-WW/model-start/911/992850/technical-data">Porsche Konfigurator – 911 GT3 RS technische Daten</a></li>
+<li><a href="https://www.auto-motor-und-sport.de/neuheiten/porsche-911-gt3-rs-992-1/">auto motor und sport – Nordschleifen-Rundenzeit 6:49,328</a></li>
+<li><a href="https://www.autobild.de/artikel/porsche-911-gt3-rs-2022-preis-motor-992-ps-aerodynamik-17420329.html">AUTO BILD – Abtriebswerte</a></li>
+</ul>
+</div></footer>
+
+<script>
+{
+const paints=[
+{n:"Acid Track Green",c:"#7fbf2a"},
+{n:"Racing White",c:"#eceeee"},
+{n:"Speed Red",c:"#c8121c"},
+{n:"Gulf Ocean Blue",c:"#2f7fc1"},
+{n:"Lava Orange",c:"#f0641e"},
+{n:"Carbon Black",c:"#141618"},
+{n:"Chalk Grey",c:"#b9b6ac"}
+];
+const views=[["3/4 Front","front"],["Seite","side"],["Heck","rear"],["Draufsicht","top"]];
+const df=[["GT3 (992)",287,"≈ 1×"],["GT3 RS (991.2)",430,"≈ 2×"],["GT3 RS (992)",860,"860 kg",1]];
+const gens=[
+["996","2003",381],["997.1","2006",415],["997.2","2009",450],["997 RS 4.0","2011",500],["991.1","2015",500],["991.2","2018",520],["992","2022",525,1]
+];
+const specs=[
+["Motor",[["Bauart","6-Zylinder-Boxer, Saugmotor"],["Hubraum","3.996 cm³"],["Leistung","386 kW / 525 PS bei 8.500 U/min"],["Drehmoment","465 Nm bei 6.300 U/min"],["Literleistung","131 PS/l"],["Drehzahlgrenze","9.000 U/min"]]],
+["Antrieb",[["Getriebe","7-Gang-PDK, kurz übersetzt"],["Antrieb","Hinterrad, PTV Plus"]]],
+["Fahrleistungen",[["0–100 km/h","3,2 s"],["0–160 km/h","6,9 s"],["0–200 km/h","10,6 s"],["Höchstgeschwindigkeit","296 km/h"],["Nordschleife","6:49,328 min"]]],
+["Abmessungen",[["Länge × Breite × Höhe","4.572 × 2.027 × 1.322 mm"],["Leergewicht DIN","1.450 kg"],["Leistungsgewicht","2,76 kg/PS"],["Abtrieb max.","860 kg bei 285 km/h"]]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("paints").innerHTML=paints.map((p,i)=>`<button class="sw" style="background:${p.c}" data-i="${i}" aria-pressed="${i===0}" aria-label="${esc(p.n)}"></button>`).join("");
+document.getElementById("cname").textContent=paints[0].n;
+document.getElementById("views").innerHTML=views.map(v=>`<button class="bt" data-v="${v[1]}" aria-pressed="false">${v[0]}</button>`).join("");
+document.getElementById("dfbars").innerHTML=df.map(d=>`<div class="bar${d[3]?" hl":""}"><span>${d[0]}</span><div class="t"><i data-w="${d[1]/860*100}"></i></div><b>${d[2]}</b></div>`).join("")+`<p class="cap" style="margin:0">Relativer Vergleich nach Herstellerangabe (×2 Vorgänger, ×3 GT3).</p>`;
+document.getElementById("gens").innerHTML=gens.map(g=>`<div class="gen rv${g[3]?" now":""}"><h3>${g[0]}<small>ab ${g[1]}</small></h3><div class="t"><i data-w="${(g[2]-300)/(525-300)*100}">${g[2]} PS</i></div><b>${g[2]}</b></div>`).join("");
+document.getElementById("specs").innerHTML=specs.map(s=>`<div><div class="sec">${s[0]}</div><table><tbody>${s[1].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>`).join("");
+
+const ticks=document.getElementById("ticks");
+let tk="";
+for(let i=0;i<=9;i++){
+const a=(-135+i*30)*Math.PI/180;
+const x1=200+Math.sin(a)*150,y1=200-Math.cos(a)*150,x2=200+Math.sin(a)*164,y2=200-Math.cos(a)*164;
+const tx=200+Math.sin(a)*126,ty=200-Math.cos(a)*126+5;
+tk+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i>=8?"#e3262f":"#5b636a"}" stroke-width="3"/><text x="${tx}" y="${ty}" text-anchor="middle">${i}</text>`;
+}
+ticks.innerHTML=tk;
+const garc=document.getElementById("garc");
+document.getElementById("gauge").style.setProperty("--len",garc.getTotalLength());
+
+const al=document.getElementById("airlines");
+let ah="";
+const ys=[30,52,74,96,118];
+for(let i=0;i<ys.length;i++){
+const y=ys[i];
+ah+=`<path class="air" style="animation-delay:${-i*0.45}s" d="M0 ${y+120} C200 ${y+110} 420 ${y+30} 600 ${y-10} S900 ${y+10} 1200 ${y+50}"/>`;
+}
+for(let i=0;i<3;i++){
+ah+=`<path class="air" style="animation-delay:${-i*0.6-0.2}s;opacity:.4" d="M0 ${262+i*10} L1200 ${262+i*10}"/>`;
+}
+al.innerHTML=ah;
+
+const nav=document.getElementById("nav");
+const onScroll=()=>nav.classList.toggle("solid",window.scrollY>40);
+window.addEventListener("scroll",onScroll,{passive:true});
+onScroll();
+
+const countUp=el=>{
+const n=parseFloat(el.dataset.n),d=+(el.dataset.d||0),t0=performance.now(),dur=1600;
+const step=t=>{
+const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+el.textContent=(n*e).toFixed(d).replace(".",",");
+if(k<1)requestAnimationFrame(step);
+};
+requestAnimationFrame(step);
+};
+
+const io=new IntersectionObserver(es=>{
+for(let i=0;i<es.length;i++){
+const e=es[i];
+if(!e.isIntersecting)continue;
+e.target.classList.add("in");
+const ws=e.target.querySelectorAll("[data-w]");
+for(let j=0;j<ws.length;j++)ws[j].style.width=ws[j].dataset.w+"%";
+if(e.target.id==="gauge")e.target.classList.add("in");
+io.unobserve(e.target);
+}
+},{threshold:.18});
+const rvs=document.querySelectorAll(".rv,.bars,.gen");
+for(let i=0;i<rvs.length;i++)io.observe(rvs[i]);
+
+const kio=new IntersectionObserver(es=>{
+for(let i=0;i<es.length;i++){
+if(!es[i].isIntersecting)continue;
+const bs=es[i].target.querySelectorAll("[data-n]");
+for(let j=0;j<bs.length;j++)countUp(bs[j]);
+kio.unobserve(es[i].target);
+}
+},{threshold:.4});
+kio.observe(document.querySelector(".kpis"));
+
+const links=document.querySelectorAll("nav a.l");
+const sio=new IntersectionObserver(es=>{
+for(let i=0;i<es.length;i++){
+if(!es[i].isIntersecting)continue;
+for(let j=0;j<links.length;j++)links[j].classList.toggle("on",links[j].getAttribute("href")==="#"+es[i].target.id);
+}
+},{rootMargin:"-45% 0px -50% 0px"});
+const secs=document.querySelectorAll("section[id]");
+for(let i=0;i<secs.length;i++)sio.observe(secs[i]);
+
+const tp=document.getElementById("tp"),tpd=document.getElementById("tpd"),car=document.getElementById("car"),clock=document.getElementById("clock");
+const tl=tp.getTotalLength(),LAP=409.328,DUR=9000;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+tpd.setAttribute("d",tp.getAttribute("d"));
+tpd.style.strokeDasharray=tl;
+let lapRaf=0;
+const fmt=s=>{const m=Math.floor(s/60),r=s-m*60;return m+":"+r.toFixed(3).padStart(6,"0").replace(".",",");};
+const setLap=k=>{
+const p=tp.getPointAtLength(tl*k);
+car.setAttribute("cx",p.x);car.setAttribute("cy",p.y);
+tpd.style.strokeDashoffset=tl*(1-k);
+clock.firstChild.nodeValue=fmt(LAP*k);
+};
+const runLap=()=>{
+cancelAnimationFrame(lapRaf);
+if(reduce){setLap(1);return;}
+const t0=performance.now();
+const step=t=>{
+const k=Math.min(1,(t-t0)/DUR);
+setLap(k<1?k*(0.92+0.08*k):1);
+if(k<1)lapRaf=requestAnimationFrame(step);
+};
+lapRaf=requestAnimationFrame(step);
+};
+setLap(0);
+const lio=new IntersectionObserver(es=>{if(es[0].isIntersecting){runLap();lio.disconnect();}},{threshold:.35});
+lio.observe(document.getElementById("runde"));
+document.getElementById("bLap").addEventListener("click",runLap);
+}
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {FBXLoader} from "three/addons/loaders/FBXLoader.js";
+import {OBJLoader} from "three/addons/loaders/OBJLoader.js";
+import {USDZLoader} from "three/addons/loaders/USDZLoader.js";
+import {MeshoptDecoder} from "three/addons/libs/meshopt_decoder.module.js";
+
+const canvas=document.getElementById("stage");
+const hero=document.getElementById("top");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,innerWidth<700?1.5:2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+
+const camera=new THREE.PerspectiveCamera(32,1,0.1,100);
+camera.position.set(6.4,2.2,6.2);
+const controls=new OrbitControls(camera,canvas);
+controls.enableDamping=true;
+controls.dampingFactor=0.06;
+controls.enablePan=false;
+controls.minDistance=5;
+controls.maxDistance=13;
+controls.maxPolarAngle=Math.PI*0.49;
+controls.target.set(0,0.8,0);
+controls.autoRotate=!reduce;
+controls.autoRotateSpeed=0.6;
+
+const key=new THREE.DirectionalLight(0xffffff,2.2);
+key.position.set(4,7,3);
+scene.add(key);
+const rim=new THREE.DirectionalLight(0xaecbff,1.2);
+rim.position.set(-6,3,-5);
+scene.add(rim);
+
+const paintMat=new THREE.MeshPhysicalMaterial({color:0x7fbf2a,metalness:0.45,roughness:0.32,clearcoat:1,clearcoatRoughness:0.04});
+const carbon=new THREE.MeshStandardMaterial({color:0x17191b,metalness:0.4,roughness:0.45});
+const glass=new THREE.MeshPhysicalMaterial({color:0x0a0d10,metalness:0.2,roughness:0.05,clearcoat:1});
+const tireM=new THREE.MeshStandardMaterial({color:0x111111,roughness:0.85});
+const rimM=new THREE.MeshStandardMaterial({color:0x2b2f33,metalness:0.9,roughness:0.28});
+const discM=new THREE.MeshStandardMaterial({color:0x8a8d90,metalness:0.8,roughness:0.4});
+const calM=new THREE.MeshStandardMaterial({color:0xe8c11a,roughness:0.4});
+const ledW=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:2.2});
+const ledR=new THREE.MeshStandardMaterial({color:0x550000,emissive:0xff1a1a,emissiveIntensity:1.6});
+const accent=new THREE.MeshStandardMaterial({color:0xe3262f,roughness:0.4});
+
+const car=new THREE.Group();
+car.visible=false;
+scene.add(car);
+let real=null;
+const realWheels=[];
+let realWing=null;
+const paintTargets=[paintMat];
+const XA=new THREE.Vector3(1,0,0);
+const qT=new THREE.Quaternion();
+let wheelAng=0;
+
+const W=1.86;
+const body=new THREE.Shape();
+body.moveTo(2.28,0.16);
+body.lineTo(2.33,0.42);
+body.quadraticCurveTo(2.3,0.62,1.95,0.72);
+body.quadraticCurveTo(1.3,0.86,0.75,0.9);
+body.lineTo(-1.55,0.95);
+body.quadraticCurveTo(-2.2,0.97,-2.3,0.78);
+body.lineTo(-2.32,0.34);
+body.lineTo(-2.22,0.16);
+const ax=[-1.25,1.3];
+const ar=0.41,acy=0.34,dy=0.18,dx=Math.sqrt(ar*ar-dy*dy),aa=Math.atan2(dy,dx);
+for(let i=0;i<ax.length;i++){
+body.lineTo(ax[i]-dx,0.16);
+body.absarc(ax[i],acy,ar,Math.PI+aa,-aa,true);
+}
+body.lineTo(2.28,0.16);
+const bg=new THREE.ExtrudeGeometry(body,{depth:W,bevelEnabled:true,bevelThickness:0.05,bevelSize:0.05,bevelSegments:4,curveSegments:28});
+bg.translate(0,0,-W/2);
+bg.computeVertexNormals();
+car.add(new THREE.Mesh(bg,paintMat));
+
+const cab=new THREE.Shape();
+cab.moveTo(0.82,0.86);
+cab.quadraticCurveTo(0.3,1.2,-0.2,1.28);
+cab.lineTo(-0.78,1.28);
+cab.quadraticCurveTo(-1.35,1.22,-1.8,0.92);
+cab.lineTo(0.82,0.86);
+const CW=1.24;
+const cg=new THREE.ExtrudeGeometry(cab,{depth:CW,bevelEnabled:true,bevelThickness:0.14,bevelSize:0.1,bevelSegments:6,curveSegments:24});
+cg.translate(0,0,-CW/2);
+car.add(new THREE.Mesh(cg,glass));
+
+const box=(w,h,d,m,x,y,z,parent)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);(parent||car).add(o);return o;};
+const roof=box(0.62,0.05,1.18,paintMat,-0.48,1.35,0);
+for(let s=-1;s<=1;s+=2)box(0.5,0.05,0.025,paintMat,-0.48,1.39,s*0.5);
+box(0.36,0.03,2.02,carbon,2.22,0.13,0);
+for(let s=-1;s<=1;s+=2){
+box(2.3,0.08,0.05,carbon,0.03,0.2,s*1.04);
+box(0.42,0.025,0.16,carbon,1.6,0.82,s*0.42).rotation.z=0.12;
+box(0.04,0.06,0.5,ledW,2.18,0.58,s*0.66).rotation.y=s*0.25;
+box(0.3,0.12,0.03,carbon,-0.55,0.62,s*1.035);
+}
+box(0.03,0.05,1.7,ledR,-2.33,0.74,0);
+const dif=box(0.4,0.12,1.5,carbon,-2.2,0.2,0);
+for(let i=-3;i<=3;i++)box(0.36,0.14,0.02,carbon,-2.22,0.2,i*0.2);
+box(0.1,0.18,1.0,carbon,2.31,0.3,0);
+
+const wing=new THREE.Group();
+wing.position.set(-1.95,1.42,0);
+car.add(wing);
+box(0.42,0.05,1.9,carbon,0,0,0,wing);
+const flapPivot=new THREE.Group();
+flapPivot.position.set(-0.2,0.04,0);
+wing.add(flapPivot);
+box(0.2,0.03,1.86,accent,-0.1,0,0,flapPivot);
+flapPivot.rotation.z=-0.42;
+for(let s=-1;s<=1;s+=2){
+box(0.56,0.32,0.025,carbon,-0.06,0.02,s*0.965,wing);
+const up=box(0.08,0.55,0.03,carbon,0.08,-0.22,s*0.32,wing);
+up.rotation.z=-0.32;
+}
+
+const wheels=[];
+const mkWheel=(x,z,w)=>{
+const g=new THREE.Group();
+g.position.set(x,0.34,z);
+const spin=new THREE.Group();
+g.add(spin);
+const tire=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,w,48,1,true),tireM);
+tire.rotation.x=Math.PI/2;
+spin.add(tire);
+const side=new THREE.Mesh(new THREE.TorusGeometry(0.29,0.055,14,48),tireM);
+side.position.z=Math.sign(z)*w/2;
+spin.add(side);
+const face=Math.sign(z)*(w/2-0.03);
+const barrel=new THREE.Mesh(new THREE.CylinderGeometry(0.245,0.245,w-0.04,40),rimM);
+barrel.rotation.x=Math.PI/2;
+spin.add(barrel);
+for(let i=0;i<10;i++){
+const sp=new THREE.Mesh(new THREE.BoxGeometry(0.035,0.21,0.03),rimM);
+const a=i/10*Math.PI*2;
+sp.position.set(Math.sin(a)*0.12,Math.cos(a)*0.12,face+Math.sign(z)*0.02);
+sp.rotation.z=-a;
+spin.add(sp);
+}
+const nut=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.06,6),accent);
+nut.rotation.x=Math.PI/2;
+nut.position.z=face+Math.sign(z)*0.04;
+spin.add(nut);
+const disc=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.03,32),discM);
+disc.rotation.x=Math.PI/2;
+disc.position.z=Math.sign(z)*(w/2-0.1);
+spin.add(disc);
+const cal=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.09,0.07),calM);
+cal.position.set(-0.13,0.12,Math.sign(z)*(w/2-0.08));
+cal.rotation.z=0.8;
+g.add(cal);
+car.add(g);
+wheels.push(spin);
+};
+for(let i=0;i<ax.length;i++){
+for(let s=-1;s<=1;s+=2){
+const fl=new THREE.Mesh(new THREE.TorusGeometry(ar+0.02,0.06,12,40,Math.PI*0.86),paintMat);
+fl.position.set(ax[i],acy,s*(W/2+0.03));
+fl.rotation.z=Math.PI*0.07;
+fl.scale.z=1.4;
+car.add(fl);
+}
+}
+mkWheel(1.3,0.87,0.28);
+mkWheel(1.3,-0.87,0.28);
+mkWheel(-1.25,0.86,0.34);
+mkWheel(-1.25,-0.86,0.34);
+
+const shC=document.createElement("canvas");
+shC.width=shC.height=256;
+const sx=shC.getContext("2d");
+const gr=sx.createRadialGradient(128,128,10,128,128,128);
+gr.addColorStop(0,"rgba(0,0,0,0.85)");
+gr.addColorStop(0.55,"rgba(0,0,0,0.45)");
+gr.addColorStop(1,"rgba(0,0,0,0)");
+sx.fillStyle=gr;
+sx.fillRect(0,0,256,256);
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(5.6,2.9),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shC),transparent:true,depthWrite:false}));
+shadow.rotation.x=-Math.PI/2;
+shadow.position.y=0.005;
+scene.add(shadow);
+
+const gC=document.createElement("canvas");
+gC.width=gC.height=512;
+const gx=gC.getContext("2d");
+gx.fillStyle="#15181b";
+gx.fillRect(0,0,512,512);
+gx.strokeStyle="rgba(255,255,255,0.06)";
+gx.lineWidth=2;
+for(let i=0;i<=512;i+=64){gx.beginPath();gx.moveTo(i,0);gx.lineTo(i,512);gx.stroke();gx.beginPath();gx.moveTo(0,i);gx.lineTo(512,i);gx.stroke();}
+const gTex=new THREE.CanvasTexture(gC);
+gTex.wrapS=gTex.wrapT=THREE.RepeatWrapping;
+gTex.repeat.set(12,12);
+gTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+gTex.colorSpace=THREE.SRGBColorSpace;
+const fade=document.createElement("canvas");
+fade.width=fade.height=256;
+const fx=fade.getContext("2d");
+const fg=fx.createRadialGradient(128,128,0,128,128,128);
+fg.addColorStop(0,"#fff");fg.addColorStop(0.55,"#888");fg.addColorStop(1,"#000");
+fx.fillStyle=fg;fx.fillRect(0,0,256,256);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(16,64),new THREE.MeshStandardMaterial({map:gTex,alphaMap:new THREE.CanvasTexture(fade),transparent:true,roughness:0.6,metalness:0.2,depthWrite:false}));
+ground.rotation.x=-Math.PI/2;
+scene.add(ground);
+
+let custom=null;
+let drive=false,drs=false,speed=0;
+let camGoal=null;
+const presets={front:[6.2,1.9,5.4],side:[0,1.5,8.6],rear:[-6.6,2.1,4.6],top:[0.01,9.5,0.6]};
+
+const resize=()=>{
+const w=hero.clientWidth,h=hero.clientHeight;
+renderer.setSize(w,h,false);
+camera.aspect=w/h;
+camera.fov=w<700?44:32;
+if(w>900)camera.setViewOffset(w,h,-w*0.13,-h*0.06,w,h);else camera.clearViewOffset();
+camera.updateProjectionMatrix();
+};
+const ro=new ResizeObserver(resize);
+ro.observe(hero);
+resize();
+
+let visible=true;
+const vio=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)loop();},{threshold:0});
+vio.observe(hero);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loop();});
+
+const clock=new THREE.Clock();
+let running=false;
+const tmp=new THREE.Vector3();
+function loop(){
+if(running)return;
+running=true;
+clock.getDelta();
+const tick=()=>{
+if(!visible||document.hidden){running=false;return;}
+const dt=Math.min(clock.getDelta(),0.05);
+const target=drive?1:0;
+speed+=(target-speed)*Math.min(1,dt*1.6);
+for(let i=0;i<wheels.length;i++)wheels[i].rotation.z-=speed*dt*28;
+wheelAng+=speed*dt*28;
+for(let i=0;i<realWheels.length;i++){qT.setFromAxisAngle(XA,wheelAng);realWheels[i].o.quaternion.copy(realWheels[i].q0).premultiply(qT);}
+if(realWing){realWing.a+=((drs?0.08:0)-realWing.a)*Math.min(1,dt*6);qT.setFromAxisAngle(XA,realWing.a);realWing.o.quaternion.copy(realWing.q0).premultiply(qT);}
+gTex.offset.y+=speed*dt*3.2;
+ground.rotation.z=0;
+const tFlap=drs?-0.02:-0.42;
+flapPivot.rotation.z+=(tFlap-flapPivot.rotation.z)*Math.min(1,dt*6);
+car.position.y=speed*Math.sin(performance.now()*0.03)*0.004;
+car.rotation.z=speed*0.012;
+if(camGoal){
+camera.position.lerp(camGoal,Math.min(1,dt*2.6));
+if(camera.position.distanceTo(camGoal)<0.05)camGoal=null;
+}
+controls.update();
+renderer.render(scene,camera);
+requestAnimationFrame(tick);
+};
+requestAnimationFrame(tick);
+}
+
+renderer.render(scene,camera);
+loop();
+const ld=document.getElementById("loader"),ldt=document.getElementById("ldt"),ldb=document.getElementById("ldb");
+const mainLoader=new GLTFLoader();
+mainLoader.setMeshoptDecoder(MeshoptDecoder);
+const useFallback=()=>{car.visible=true;ldt.textContent="Studiomodell";ld.classList.add("done");};
+const setupReal=g=>{
+const root=g.scene;
+root.traverse(o=>{
+const n=o.name||"";
+if(/chrome_wheels_20x9|^Object_4/.test(n))realWheels.push({o,q0:o.quaternion.clone()});
+if(n==="TwiXeR_992_gt3rs_carbon_Wing")realWing={o,q0:o.quaternion.clone(),a:0};
+if(o.isMesh){
+const ms=Array.isArray(o.material)?o.material:[o.material];
+for(let i=0;i<ms.length;i++){
+const m=ms[i];
+if(/carPaint/i.test(m.name)&&!/secondary/i.test(m.name)&&paintTargets.indexOf(m)<0){
+m.color.copy(paintMat.color);
+if("metalness" in m){m.metalness=0.5;m.roughness=0.28;}
+paintTargets.push(m);
+}
+}
+}
+});
+real=new THREE.Group();
+real.add(root);
+real.rotation.y=Math.PI/2;
+real.updateMatrixWorld(true);
+const bb=new THREE.Box3().setFromObject(real);
+const size=bb.getSize(new THREE.Vector3());
+const sc=4.57/Math.max(size.x,size.z,0.001);
+real.scale.setScalar(sc);
+real.updateMatrixWorld(true);
+bb.setFromObject(real);
+const c=bb.getCenter(new THREE.Vector3());
+real.position.set(-c.x,-bb.min.y,-c.z);
+scene.add(real);
+renderer.compile(scene,camera);
+ld.classList.add("done");
+};
+(async()=>{
+try{
+const res=await fetch("models/gt3rs.glb");
+if(!res.ok)throw new Error(res.status);
+const total=+res.headers.get("Content-Length")||0;
+const rd=res.body.getReader();
+const parts=[];
+let got=0;
+if(!total)ldb.parentNode.classList.add("ind");
+for(;;){
+const r=await rd.read();
+if(r.done)break;
+parts.push(r.value);
+got+=r.value.length;
+ldt.textContent="3D-Modell wird geladen · "+(total?Math.round(got/total*100)+" %":(got/1048576).toFixed(1)+" MB");
+if(total)ldb.style.width=(got/total*100)+"%";
+}
+const buf=new Uint8Array(got);
+let off=0;
+for(let i=0;i<parts.length;i++){buf.set(parts[i],off);off+=parts[i].length;}
+ldt.textContent="Modell wird aufbereitet …";
+mainLoader.parse(buf.buffer,"",setupReal,useFallback);
+}catch(e){useFallback();}
+})();
+
+
+const paints=["#7fbf2a","#eceeee","#c8121c","#2f7fc1","#f0641e","#141618","#b9b6ac"];
+const names=["Acid Track Green","Racing White","Speed Red","Gulf Ocean Blue","Lava Orange","Carbon Black","Chalk Grey"];
+const pcol=new THREE.Color();
+let pFrom=new THREE.Color(),pTo=new THREE.Color(),pT=1;
+document.getElementById("paints").addEventListener("click",e=>{
+const b=e.target.closest(".sw");
+if(!b)return;
+const i=+b.dataset.i;
+const all=document.querySelectorAll("#paints .sw");
+for(let j=0;j<all.length;j++)all[j].setAttribute("aria-pressed",String(j===i));
+document.getElementById("cname").textContent=names[i];
+pFrom.copy(paintMat.color);
+pTo.set(paints[i]);
+pT=0;
+const t0=performance.now();
+const step=t=>{
+pT=Math.min(1,(t-t0)/600);
+pcol.copy(pFrom).lerp(pTo,pT*pT*(3-2*pT));
+for(let j=0;j<paintTargets.length;j++)paintTargets[j].color.copy(pcol);
+paintMat.metalness=i===1||i===6?0.15:0.45;
+if(!visible)renderer.render(scene,camera);
+if(pT<1)requestAnimationFrame(step);
+};
+requestAnimationFrame(step);
+});
+
+const spinBtn=document.getElementById("bSpin");
+spinBtn.setAttribute("aria-pressed",String(controls.autoRotate));
+document.getElementById("views").addEventListener("click",e=>{
+const b=e.target.closest("[data-v]");
+if(!b)return;
+const vb=document.querySelectorAll("#views .bt");
+for(let j=0;j<vb.length;j++)vb[j].setAttribute("aria-pressed",String(vb[j]===b));
+const p=presets[b.dataset.v];
+const k=innerWidth<700?1.35:1;
+camGoal=new THREE.Vector3(p[0]*k,p[1]*k,p[2]*k);
+controls.autoRotate=false;
+spinBtn.setAttribute("aria-pressed","false");
+hero.scrollIntoView({behavior:reduce?"auto":"smooth"});
+});
+spinBtn.addEventListener("click",()=>{
+controls.autoRotate=!controls.autoRotate;
+spinBtn.setAttribute("aria-pressed",String(controls.autoRotate));
+});
+const drsBtn=document.getElementById("bDrs");
+drsBtn.addEventListener("click",()=>{
+drs=!drs;
+drsBtn.setAttribute("aria-pressed",String(drs));
+drsBtn.textContent=drs?"DRS schließen":"DRS öffnen";
+if(drs&&!custom){camGoal=new THREE.Vector3(-6.2,2.4,4.2);controls.autoRotate=false;spinBtn.setAttribute("aria-pressed","false");}
+});
+const driveBtn=document.getElementById("bDrive");
+driveBtn.addEventListener("click",()=>{
+drive=!drive;
+driveBtn.setAttribute("aria-pressed",String(drive));
+});
+canvas.addEventListener("pointerdown",()=>{camGoal=null;});
+
+const msg=document.getElementById("dmsg");
+const resetBtn=document.getElementById("bReset");
+const fail=t=>{msg.textContent=t||"Die Datei konnte nicht gelesen werden.";};
+const place=(obj,name)=>{
+if(custom)scene.remove(custom);
+custom=obj;
+custom.scale.setScalar(1);
+const bb=new THREE.Box3().setFromObject(custom);
+const size=bb.getSize(new THREE.Vector3());
+const s=4.5/Math.max(size.x,size.z,0.001);
+custom.scale.setScalar(s);
+bb.setFromObject(custom);
+const c=bb.getCenter(new THREE.Vector3());
+custom.position.x-=c.x;
+custom.position.z-=c.z;
+custom.position.y-=bb.min.y;
+scene.add(custom);
+car.visible=false;
+if(real)real.visible=false;
+resetBtn.hidden=false;
+msg.textContent=name+" geladen. Lackfarben und DRS gelten nur für den GT3 RS.";
+};
+const loadFile=(buf,name,ext)=>{
+msg.textContent="Lade "+name+" …";
+try{
+if(ext==="glb"||ext==="gltf"){
+const data=ext==="gltf"?new TextDecoder().decode(buf):buf;
+new GLTFLoader().parse(data,"",g=>place(g.scene,name),()=>fail("glTF/GLB konnte nicht gelesen werden. Bei .gltf müssen Texturen und Buffer eingebettet sein – sonst bitte als .glb exportieren."));
+}else if(ext==="fbx"){
+place(new FBXLoader().parse(buf,""),name);
+}else if(ext==="obj"){
+const o=new OBJLoader().parse(new TextDecoder().decode(buf));
+o.traverse(m=>{if(m.isMesh)m.material=new THREE.MeshPhysicalMaterial({color:0xb9b6ac,metalness:0.4,roughness:0.35,clearcoat:1});});
+place(o,name);
+}else if(ext==="usdz"){
+place(new USDZLoader().parse(buf),name);
+}
+}catch(e){
+fail(ext==="usdz"?"Diese USDZ enthält binäre USDC-Daten, die im Browser nicht lesbar sind. Bitte als GLB exportieren.":"Die Datei konnte nicht gelesen werden ("+String(e.message||e).slice(0,120)+").");
+}
+};
+const readFile=f=>{
+if(!f)return;
+const m=/\.(glb|gltf|fbx|obj|usdz)$/i.exec(f.name);
+if(!m){fail("Unterstützt: .glb, .gltf, .fbx, .obj, .usdz");return;}
+f.arrayBuffer().then(b=>loadFile(b,f.name,m[1].toLowerCase()));
+};
+document.getElementById("file").addEventListener("change",e=>readFile(e.target.files[0]));
+const drop=document.getElementById("drop");
+for(const ev of ["dragenter","dragover"])drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("hot");});
+for(const ev of ["dragleave","drop"])drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("hot");});
+drop.addEventListener("drop",e=>readFile(e.dataTransfer.files[0]));
+resetBtn.addEventListener("click",()=>{
+if(custom)scene.remove(custom);
+custom=null;
+if(real)real.visible=true;else car.visible=true;
+resetBtn.hidden=true;
+msg.textContent="";
+});
+</script>
+</body>
+</html>
